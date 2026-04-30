@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Sorry</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#050816,#111827,#1f2937);
+      color:white;
+      overflow:hidden;
+      text-align:center;
+      padding:24px;
+    }
+    .card{
+      max-width:420px;
+      z-index:2;
+      animation:fadeIn 2s ease;
+    }
+    h1{font-size:42px;margin:18px 0;color:#f9fafb}
+    p{font-size:18px;line-height:1.7;color:#d1d5db;min-height:90px}
+    button{
+      margin-top:25px;
+      padding:14px 28px;
+      border:none;
+      border-radius:30px;
+      background:#ffffff;
+      color:#111827;
+      font-size:16px;
+      font-weight:bold;
+    }
+    .particle{
+      position:absolute;
+      width:4px;height:4px;
+      background:white;
+      border-radius:50%;
+      opacity:.5;
+      animation:float 8s infinite linear;
+    }
+    @keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-10vh)}}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+    .glow{color:#fff;text-shadow:0 0 20px rgba(255,255,255,.7)}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <p id="typing"></p>
+    <h1 class="glow">Forgive Me, Bhanu.</h1>
+    <button onclick="forgive()">Please give me one chance</button>
+  </div>
+
+  <script>
+    const text = "Bhanu... I never meant to hurt you. It was never intentional, and I truly didn't think my actions would feel wrong to you. If they did, I'm deeply sorry. You mean more to me than this mistake.";
+    let i = 0;
+    function type(){
+      if(i < text.length){
+        document.getElementById('typing').innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type,45);
+      }
+    }
+    type();
+
+    function forgive(){
+      document.querySelector('.card').innerHTML = `
+        <div style="animation:fadeIn 1.5s ease; padding:20px;">
+          <div style="font-size:70px; margin-bottom:15px;">🫂</div>
+          <h1 class="glow" style="font-size:34px;">Thank You, Bhanu</h1>
+          <p style="min-height:auto; margin-top:18px; font-size:19px; line-height:1.8;">
+            Thank you for giving me a moment of your heart.<br><br>
+            Please... don't stop talking to me.<br>
+            Your silence hurts more than my mistake ever could.
+          </p>
+        </div>`;
+    }
+
+    for(let i=0;i<35;i++){
+      const p=document.createElement('div');
+      p.className='particle';
+      p.style.left=Math.random()*100+'%';
+      p.style.animationDuration=(5+Math.random()*6)+'s';
+      p.style.opacity=Math.random();
+      document.body.appendChild(p);
+    }
+  </script>
+</body>
+</html>
